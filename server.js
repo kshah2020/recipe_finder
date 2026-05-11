@@ -16,6 +16,16 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
+/* Direct homepage route for Render */
+app.get("/", (req, res) => {
+    res.render("index");
+});
+
+/* Test route to confirm Render is using this code */
+app.get("/test", (req, res) => {
+    res.send("Test route works");
+});
+
 app.use("/", recipeRoutes);
 
 app.use((req, res) => {
@@ -29,7 +39,7 @@ mongoose
     .then(() => {
         console.log("Connected to MongoDB");
         app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
+            console.log(`Server running on port ${PORT}`);
         });
     })
     .catch((error) => {

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Saved Recipes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <main class="container">
+        <section class="page-header">
+            <h1>Saved Recipes</h1>
+        </section>
+
+        <div class="nav-links">
+            <a href="/">Back to Search</a>
+        </div>
+
+        <form action="/favorites" method="GET" class="card filter-card">
+            <h2>Filter Saved Recipes</h2>
+
+            <div class="filter-grid">
+                <div>
+                    <label for="mealType">Meal Type:</label>
+                    <select id="mealType" name="mealType">
+            <option value="All" <%= selectedMealType === "All" ? "selected" : "" %>>All</option>
+            <option value="Any" <%= selectedMealType === "Any" ? "selected" : "" %>>Any</option>
+            <option value="Breakfast" <%= selectedMealType === "Breakfast" ? "selected" : "" %>>Breakfast</option>
+            <option value="Lunch" <%= selectedMealType === "Lunch" ? "selected" : "" %>>Lunch</option>
+            <option value="Dinner" <%= selectedMealType === "Dinner" ? "selected" : "" %>>Dinner</option>
+            <option value="Dessert" <%= selectedMealType === "Dessert" ? "selected" : "" %>>Dessert</option>
+            <option value="Snack" <%= selectedMealType === "Snack" ? "selected" : "" %>>Snack</option>
+          </select>
+                </div>
+
+                <div>
+                    <label for="difficulty">Difficulty:</label>
+                    <select id="difficulty" name="difficulty">
+            <option value="All" <%= selectedDifficulty === "All" ? "selected" : "" %>>All</option>
+            <option value="Any" <%= selectedDifficulty === "Any" ? "selected" : "" %>>Any</option>
+            <option value="Easy" <%= selectedDifficulty === "Easy" ? "selected" : "" %>>Easy</option>
+            <option value="Medium" <%= selectedDifficulty === "Medium" ? "selected" : "" %>>Medium</option>
+            <option value="Hard" <%= selectedDifficulty === "Hard" ? "selected" : "" %>>Hard</option>
+          </select>
+                </div>
+
+                <div>
+                    <label for="maxCookTime">Max Cooking Time:</label>
+                    <select id="maxCookTime" name="maxCookTime">
+            <option value="All" <%= selectedMaxCookTime === "All" ? "selected" : "" %>>All</option>
+            <option value="Any" <%= selectedMaxCookTime === "Any" ? "selected" : "" %>>Any</option>
+            <option value="15 minutes" <%= selectedMaxCookTime === "15 minutes" ? "selected" : "" %>>15 minutes</option>
+            <option value="30 minutes" <%= selectedMaxCookTime === "30 minutes" ? "selected" : "" %>>30 minutes</option>
+            <option value="45 minutes" <%= selectedMaxCookTime === "45 minutes" ? "selected" : "" %>>45 minutes</option>
+            <option value="60 minutes" <%= selectedMaxCookTime === "60 minutes" ? "selected" : "" %>>60 minutes</option>
+          </select>
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit">Apply Filters</button>
+                <a href="/favorites" class="clear-link">Clear Filters</a>
+            </div>
+        </form>
+
+        <div class="grid">
+            <% if (favorites && favorites.length > 0) { %>
+                <% favorites.forEach(recipe => { %>
+                    <div class="card recipe-card">
+                        <a href="/recipes/<%= recipe.mealId %>" class="recipe-link">
+              <img src="<%= recipe.image %>" alt="<%= recipe.name %>">
+              <h2><%= recipe.name %></h2>
+            </a>
+
+                        <a href="/recipes/<%= recipe.mealId %>" class="details-link">
+              View Recipe Details
+            </a>
+
+                        <div class="saved-details">
+                            <p><strong>Ingredient:</strong>
+                                <%= recipe.ingredient %>
+                            </p>
+                            <p><strong>Meal Type:</strong>
+                                <%= recipe.mealType %>
+                            </p>
+                            <p><strong>Difficulty:</strong>
+                                <%= recipe.difficulty %>
+                            </p>
+                            <p><strong>Max Time:</strong>
+                                <%= recipe.maxCookTime %>
+                            </p>
+
+                            <% if (recipe.notes) { %>
+                                <p><strong>Notes:</strong>
+                                    <%= recipe.notes %>
+                                </p>
+                                <% } %>
+                        </div>
+
+                        <form action="/favorites/<%= recipe._id %>/delete" method="POST">
+                            <button type="submit" class="delete-button">Delete</button>
+                        </form>
+                    </div>
+                    <% }) %>
+                        <% } else { %>
+                            <p class="empty-message">No saved recipes match those filters.</p>
+                            <% } %>
+        </div>
+    </main>
+</body>
+
+</html>

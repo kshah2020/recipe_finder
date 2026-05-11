@@ -1,0 +1,277 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #fff8ef;
+    color: #2f2f2f;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 16px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.hero,
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #c2410c;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #333333;
+    font-size: 20px;
+}
+
+p,
+label,
+a,
+button,
+input,
+select,
+textarea {
+    font-size: 16px;
+}
+
+
+/* Cards */
+
+.card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Forms */
+
+.search-card {
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #f4b183;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    background-color: #ea580c;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: #c2410c;
+}
+
+.delete-button {
+    background-color: #991b1b;
+}
+
+.delete-button:hover {
+    background-color: #7f1d1d;
+}
+
+
+/* Navigation */
+
+.nav-links {
+    text-align: center;
+    margin: 24px 0;
+}
+
+.nav-links a,
+.error-card a,
+.clear-link,
+.details-link {
+    color: #c2410c;
+    font-weight: 600;
+}
+
+.nav-links a {
+    margin: 0 10px;
+}
+
+
+/* Recipe Grid */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+}
+
+.recipe-card {
+    text-align: center;
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.recipe-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.recipe-link:hover h2 {
+    color: #c2410c;
+    text-decoration: underline;
+}
+
+.details-link {
+    display: inline-block;
+    margin-bottom: 14px;
+}
+
+.empty-message {
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+
+/* Search Preferences Box */
+
+.preferences-box {
+    background-color: #fff3e6;
+    border-left: 5px solid #ea580c;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 20px auto;
+    max-width: 700px;
+}
+
+.preferences-box p {
+    margin: 6px 0;
+}
+
+
+/* Favorites Page Filters */
+
+.filter-card {
+    margin: 0 auto 32px auto;
+    max-width: 900px;
+}
+
+.filter-card h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.filter-actions {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.clear-link {
+    margin-left: 14px;
+}
+
+.saved-details {
+    margin: 14px 0;
+}
+
+.saved-details p {
+    margin: 8px 0;
+}
+
+
+/* Recipe Details Page */
+
+.detail-card {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 28px;
+    align-items: start;
+    margin-bottom: 28px;
+}
+
+.detail-image {
+    width: 100%;
+    border-radius: 14px;
+}
+
+.detail-content h1 {
+    text-align: left;
+    margin-top: 0;
+}
+
+.ingredients-card,
+.instructions-card {
+    margin-bottom: 28px;
+}
+
+.ingredients-list {
+    columns: 2;
+    line-height: 1.8;
+}
+
+.instructions-card p {
+    line-height: 1.8;
+}
+
+
+/* Error Page */
+
+.error-card {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+/* Mobile */
+
+@media (max-width: 800px) {
+    .filter-grid,
+    .detail-card {
+        grid-template-columns: 1fr;
+    }
+    .ingredients-list {
+        columns: 1;
+    }
+}

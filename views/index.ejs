@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Recipe Finder</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <main class="container">
+        <section class="hero">
+            <h1>Recipe Finder</h1>
+            <p>Search for recipes by ingredient, customize your preferences, and save your favorite meals.</p>
+        </section>
+
+        <form action="/search" method="GET" class="card search-card">
+            <label for="ingredient">Main Ingredient:</label>
+            <input type="text" id="ingredient" name="ingredient" placeholder="chicken, beef, avocado" required>
+
+            <label for="mealType">Meal Type:</label>
+            <select id="mealType" name="mealType" required>
+        <option value="Any">Any</option>
+        <option value="Breakfast">Breakfast</option>
+        <option value="Lunch">Lunch</option>
+        <option value="Dinner">Dinner</option>
+        <option value="Dessert">Dessert</option>
+        <option value="Snack">Snack</option>
+      </select>
+
+            <label for="difficulty">Preferred Difficulty:</label>
+            <select id="difficulty" name="difficulty" required>
+        <option value="Any">Any</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+      </select>
+
+            <label for="maxCookTime">Maximum Cooking Time:</label>
+            <select id="maxCookTime" name="maxCookTime" required>
+        <option value="Any">Any</option>
+        <option value="15 minutes">15 minutes</option>
+        <option value="30 minutes">30 minutes</option>
+        <option value="45 minutes">45 minutes</option>
+        <option value="60 minutes">60 minutes</option>
+      </select>
+
+            <label for="notes">Personal Notes:</label>
+            <textarea id="notes" name="notes" placeholder="Example: I want something quick, healthy, or good for meal prep."></textarea>
+
+            <button type="submit">Find Recipes</button>
+        </form>
+
+        <div class="nav-links">
+            <a href="/favorites">View Saved Recipes</a>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Recipe Results</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <main class="container">
+        <section class="page-header">
+            <h1>Recipes with "
+                <%= ingredient %>"</h1>
+            <p>Save your favorite recipes to your personal list.</p>
+        </section>
+
+        <div class="nav-links">
+            <a href="/">Search Again</a>
+            <a href="/favorites">Saved Recipes</a>
+        </div>
+
+        <div class="preferences-box">
+            <p><strong>Meal Type:</strong>
+                <%= mealType %>
+            </p>
+            <p><strong>Difficulty:</strong>
+                <%= difficulty %>
+            </p>
+            <p><strong>Max Cooking Time:</strong>
+                <%= maxCookTime %>
+            </p>
+
+            <% if (notes) { %>
+                <p><strong>Notes:</strong>
+                    <%= notes %>
+                </p>
+                <% } %>
+        </div>
+
+        <div class="grid">
+            <% if (recipes && recipes.length > 0) { %>
+                <% recipes.forEach(recipe => { %>
+                    <div class="card recipe-card">
+                        <a href="/recipes/<%= recipe.idMeal %>" class="recipe-link">
+                          <img src="<%= recipe.strMealThumb %>" alt="<%= recipe.strMeal %>">
+                          <h2><%= recipe.strMeal %></h2>
+                        </a>
+
+                        <a href="/recipes/<%= recipe.idMeal %>" class="details-link">View Recipe Details</a>
+
+                        <form action="/favorites" method="POST">
+                            <input type="hidden" name="mealId" value="<%= recipe.idMeal %>">
+                            <input type="hidden" name="name" value="<%= recipe.strMeal %>">
+                            <input type="hidden" name="image" value="<%= recipe.strMealThumb %>">
+
+                            <input type="hidden" name="ingredient" value="<%= ingredient %>">
+                            <input type="hidden" name="mealType" value="<%= mealType %>">
+                            <input type="hidden" name="difficulty" value="<%= difficulty %>">
+                            <input type="hidden" name="maxCookTime" value="<%= maxCookTime %>">
+                            <input type="hidden" name="notes" value="<%= notes || '' %>">
+
+                            <button type="submit">Save Favorite</button>
+                        </form>
+                    </div>
+                    <% }) %>
+                        <% } else { %>
+                            <p class="empty-message">No recipes found for that ingredient.</p>
+                            <% } %>
+        </div>
+    </main>
+</body>
+
+</html>

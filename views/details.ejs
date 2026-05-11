@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        <%= recipe.strMeal %>
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <main class="container">
+        <div class="nav-links">
+            <a href="/">Search Again</a>
+            <a href="/favorites">Saved Recipes</a>
+        </div>
+
+        <section class="card detail-card">
+            <img src="<%= recipe.strMealThumb %>" alt="<%= recipe.strMeal %>" class="detail-image">
+
+            <div class="detail-content">
+                <h1>
+                    <%= recipe.strMeal %>
+                </h1>
+
+                <p><strong>Category:</strong>
+                    <%= recipe.strCategory || "Not listed" %>
+                </p>
+                <p><strong>Area/Cuisine:</strong>
+                    <%= recipe.strArea || "Not listed" %>
+                </p>
+
+                <% if (recipe.strTags) { %>
+                    <p><strong>Tags:</strong>
+                        <%= recipe.strTags %>
+                    </p>
+                    <% } %>
+
+                        <% if (recipe.strYoutube) { %>
+                            <p>
+                                <a href="<%= recipe.strYoutube %>" target="_blank" class="details-link">Watch YouTube Tutorial</a>
+                            </p>
+                            <% } %>
+            </div>
+        </section>
+
+        <section class="card ingredients-card">
+            <h2>Ingredients</h2>
+
+            <ul class="ingredients-list">
+                <% for (let i = 1; i <= 20; i++) { %>
+                    <% const ingredient = recipe["strIngredient" + i]; %>
+                        <% const measure = recipe["strMeasure" + i]; %>
+
+                            <% if (ingredient && ingredient.trim() !== "") { %>
+                                <li>
+                                    <strong><%= ingredient %></strong>
+                                    <% if (measure && measure.trim() !== "") { %>
+                                        -
+                                        <%= measure %>
+                                            <% } %>
+                                </li>
+                                <% } %>
+                                    <% } %>
+            </ul>
+        </section>
+
+        <section class="card instructions-card">
+            <h2>Instructions</h2>
+            <p>
+                <%= recipe.strInstructions %>
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>

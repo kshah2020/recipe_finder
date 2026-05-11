@@ -16,6 +16,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
+app.use("/", recipeRoutes);
+
 /* Direct homepage route for Render */
 app.get("/", (req, res) => {
     res.render("index");

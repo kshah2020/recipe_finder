@@ -10,6 +10,6 @@
 
 **Contact Email:** kshah117@umd.edu
 
-**Deployed App Link:** ADD_RENDER_LINK_HERE
+**Deployed App Link:** (https://recipe-finder-wt14.onrender.com/)
 
 **AI Use:** 1. ChatGPT
